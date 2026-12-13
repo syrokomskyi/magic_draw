@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,7 +28,7 @@ class PathBloc extends Bloc<PathEvent, PathState> {
     Emitter<PathState> emit,
   ) async {
     try {
-      return switch (event) {
+      return await switch (event) {
         InitializingPathEvent e => _onInitializing(e, emit),
         ConstructPathEvent e => _onConstruct(e, emit),
         WaitingPathEvent e => _onWaiting(e, emit),

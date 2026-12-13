@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../aim/bloc.dart';
@@ -41,7 +41,7 @@ class MDBloc extends Bloc<MDEvent, MDState> {
     Emitter<MDState> emit,
   ) async {
     try {
-      return switch (event) {
+      return await switch (event) {
         InitializingMDEvent e => _onInitializing(e, emit),
         WaitingMDEvent e => _onWaiting(e, emit),
 

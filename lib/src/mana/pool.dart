@@ -26,7 +26,7 @@ class ManaPool extends Equatable {
 
   int get size => data.length;
 
-  List<SphereData> filledData({shuffle = true}) {
+  List<SphereData> filledData({bool shuffle = true}) {
     final r = [
       for (final d in data)
         if (d != null) d
@@ -45,7 +45,7 @@ class ManaPool extends Equatable {
   bool get isFilled => freeCells().isEmpty;
 
   /// Returns `-1` if all cells are empty.
-  int filledCell({random = true}) {
+  int filledCell({bool random = true}) {
     final filled = filledCells(shuffle: false);
     if (filled.isEmpty) {
       return -1;
@@ -74,7 +74,7 @@ class ManaPool extends Equatable {
   }
 
   /// Returns `-1` if all cells are filled.
-  int freeCell({random = true}) {
+  int freeCell({bool random = true}) {
     final free = freeCells(shuffle: false);
     if (free.isEmpty) {
       return -1;

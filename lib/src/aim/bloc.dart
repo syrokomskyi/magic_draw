@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,7 +28,7 @@ class AimBloc extends Bloc<AimEvent, AimState> {
     Emitter<AimState> emit,
   ) async {
     try {
-      return switch (event) {
+      return await switch (event) {
         InitializingAimEvent e => _onInitializing(e, emit),
         SetTapEffectAimEvent e => _onSetTapEffect(e, emit),
         TapEffectAimEvent e => _onTapEffectAimEvent(e, emit),
