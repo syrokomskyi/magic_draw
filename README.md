@@ -4,24 +4,24 @@
 ![Supported platforms](https://badgen.net/pub/flutter-platform/magic_draw?style=for-the-badge)
 ![Supported SDKs](https://badgen.net/pub/dart-platform/magic_draw?style=for-the-badge)
 
-![Cover - Magic Draw](https://raw.githubusercontent.com/signmotion/magic_draw/master/images/cover.webp)
+![Cover - Magic Draw](https://raw.githubusercontent.com/syrokomskyi/magic_draw/master/images/cover.webp)
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Pub Package](https://img.shields.io/pub/v/magic_draw.svg?logo=dart&logoColor=00b9fc&color=blue&style=for-the-badge)](https://pub.dartlang.org/packages/magic_draw)
-[![Code Size](https://img.shields.io/github/languages/code-size/signmotion/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/magic_draw)
+[![Code Size](https://img.shields.io/github/languages/code-size/syrokomskyi/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/magic_draw)
 [![Publisher](https://img.shields.io/pub/publisher/magic_draw?style=for-the-badge)](https://pub.dev/publishers/syrokomskyi.com)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/signmotion/magic_draw/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/signmotion/magic_draw/actions)
-[![Pull Requests](https://img.shields.io/github/issues-pr/signmotion/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/magic_draw/pulls)
-[![Issues](https://img.shields.io/github/issues/signmotion/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/signmotion/magic_draw/issues)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/syrokomskyi/magic_draw/flutter-ci.yml?logo=github-actions&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/magic_draw/actions)
+[![Pull Requests](https://img.shields.io/github/issues-pr/syrokomskyi/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/magic_draw/pulls)
+[![Issues](https://img.shields.io/github/issues/syrokomskyi/magic_draw?logo=github&logoColor=white&style=for-the-badge)](https://github.com/syrokomskyi/magic_draw/issues)
 [![Pub Score](https://img.shields.io/pub/points/magic_draw?logo=dart&logoColor=00b9fc&style=for-the-badge)](https://pub.dev/packages/magic_draw/score)
 
 A widget for custom canvas with animated magic effects.
 Feel free to use it in your awesome project.
 
-[![CodeFactor](https://codefactor.io/repository/github/signmotion/magic_draw/badge?style=for-the-badge)](https://codefactor.io/repository/github/signmotion/magic_draw)
+[![CodeFactor](https://codefactor.io/repository/github/syrokomskyi/magic_draw/badge?style=for-the-badge)](https://codefactor.io/repository/github/syrokomskyi/magic_draw)
 
-Share some ❤️ and star repo to support the [Magic Draw](https://github.com/signmotion/magic_draw).
+Share some ❤️ and star repo to support the [Magic Draw](https://github.com/syrokomskyi/magic_draw).
 
 _If you write an article about **MagicDraw** or any of [these](https://pub.dev/packages?q=publisher%3Asyrokomskyi.com&sort=updated) packages, let me know and I'll post the URL of the article in the **README**_ 🤝
 
@@ -43,7 +43,7 @@ Widget build(BuildContext context) => MaterialApp(
 );
 ```
 
-[<img src="https://raw.githubusercontent.com/signmotion/magic_draw/master/images/screenshots/1.gif" width="600"/>](https://raw.githubusercontent.com/signmotion/magic_draw/master/images/screenshots/1.gif)
+[<img src="https://raw.githubusercontent.com/syrokomskyi/magic_draw/master/images/screenshots/1.gif" width="600"/>](https://raw.githubusercontent.com/syrokomskyi/magic_draw/master/images/screenshots/1.gif)
 
 ## ✨ What's New
 
@@ -51,7 +51,7 @@ Look at [changelog](https://pub.dev/packages/magic_draw/changelog).
 
 ## 👋 Welcome
 
-If you encounter any problems, feel free to [open an issue](https://github.com/signmotion/magic_draw/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/signmotion/magic_draw/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
+If you encounter any problems, feel free to [open an issue](https://github.com/syrokomskyi/magic_draw/issues). If you feel the package is missing a feature, please [raise a ticket](https://github.com/syrokomskyi/magic_draw/issues) on Github and I'll look into it. Requests and suggestions are warmly welcome. Danke!
 
 Contributions are what make the open-source community such a great place to learn, create, take a new skills, and be inspired.
 
@@ -63,7 +63,7 @@ If this is your first contribution, I'll leave you with some of the best links I
 - [CodeTriangle](https://codetriage.com). Free community tools for contributing to Open Source projects.
 
 The package **MagicDraw** is open-source, stable and well-tested. Development happens on
-[GitHub](https://github.com/signmotion/magic_draw). Feel free to report issues
+[GitHub](https://github.com/syrokomskyi/magic_draw). Feel free to report issues
 or create a pull-request there.
 
 General questions are best asked on
@@ -92,4 +92,4 @@ Ready [for 🪙](https://webduet.de "The Modern Planet-Scale Site for Your Ambit
 
 Created [with ❤️](https://syrokomskyi.com "Andrii Syrokomskyi")
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/signmotion/fresher "Keeps Projects Up to Date")
+[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
