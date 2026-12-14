@@ -1,21 +1,20 @@
 # Example
 
-## Getting Started
+This example demonstrates `magic_draw` in a small Flutter application: a fairy-tale backdrop, a self-refilling pool of 33 floating particles, and fading spheres spawned at every tap — the scene shown as an animation in the package README.
 
-This is a starting point for the examples of this package.
+## Prerequisites
 
-A few resources to get you started if this is your first project.
+- Flutter stable with a configured device, emulator, or desktop target.
+- Package dependencies installed in the example directory.
 
-### Dart
+## Run
 
-- [Get the Dart SDK](https://dart.dev/get-dart)
-- [Online documentation](https://dart.dev/guides)
-- [Learn Dart in Y minutes](https://learnxinyminutes.com/docs/dart)
+From the package repository root:
 
-### Flutter
+```sh
+cd example
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-- [Online documentation](https://flutter.dev/doc)
-- [Awesome Flutter](https://github.com/Solido/awesome-flutter)
-- [The ultimate Flutter resources](https://github.com/yassine-bennkhay/Ultimate-Flutter-Resources)
+The full layer configuration — background, mana pool, timer refill, tap effect — is in `example/lib/main.dart`.

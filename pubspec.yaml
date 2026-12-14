@@ -1,8 +1,7 @@
 name: magic_draw
 description: >-
-  A widget for custom canvas with animated magic effects.
-  Feel free to use it in your awesome project.
-repository: https://github.com/signmotion/magic_draw
+  A Flutter canvas widget for animated interactive effects: layered background, gesture paths, tap effects, and a pool of particle widgets orchestrated through BLoC events.
+repository: https://github.com/syrokomskyi/magic_draw
 topics:
   - canvas
   - magic
