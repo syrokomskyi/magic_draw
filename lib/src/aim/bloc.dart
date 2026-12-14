@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +35,7 @@ class AimBloc extends Bloc<AimEvent, AimState> {
         SetTapEffectAimEvent e => _onSetTapEffect(e, emit),
         TapEffectAimEvent e => _onTapEffectAimEvent(e, emit),
         BuildTapEffectAimEvent e => _onBuildTapEffect(e, emit),
+        RemoveTapEffectAimEvent e => _onRemoveTapEffect(e, emit),
         WaitingAimEvent e => _onWaiting(e, emit),
 
         // unsupported event
@@ -55,7 +58,10 @@ class AimBloc extends Bloc<AimEvent, AimState> {
     SetTapEffectAimEvent event,
     Emitter<AimState> emit,
   ) async {
-    emit(state.copyWith(tapEffectBuilder: event.effectBuilder));
+    emit(state.copyWith(
+      tapEffectBuilder: event.effectBuilder,
+      tapEffectDuration: event.duration,
+    ));
   }
 
   Future<void> _onTapEffectAimEvent(
@@ -69,6 +75,11 @@ class AimBloc extends Bloc<AimEvent, AimState> {
     emit(state.copyWith(
       tapEffectPositions: [...state.tapEffectPositions, event.position],
     ));
+    unawaited(Future.delayed(state.tapEffectDuration, () {
+      if (!isClosed) {
+        add(const RemoveTapEffectAimEvent());
+      }
+    }));
   }
 
   Future<void> _onBuildTapEffect(
@@ -77,6 +88,29 @@ class AimBloc extends Bloc<AimEvent, AimState> {
   ) async {
     emit(state.copyWith(
       tapEffectWidgets: [...state.tapEffectWidgets, event.widget],
+    ));
+  }
+
+  Future<void> _onRemoveTapEffect(
+    RemoveTapEffectAimEvent event,
+    Emitter<AimState> emit,
+  ) async {
+    final positions = List<Offset>.of(state.tapEffectPositions);
+    final widgets = List<Widget>.of(state.tapEffectWidgets);
+    if (positions.isNotEmpty) {
+      positions.removeAt(0);
+    }
+    if (widgets.isNotEmpty) {
+      widgets.removeAt(0);
+    }
+    if (positions.length == state.tapEffectPositions.length &&
+        widgets.length == state.tapEffectWidgets.length) {
+      return;
+    }
+
+    emit(state.copyWith(
+      tapEffectPositions: positions,
+      tapEffectWidgets: widgets,
     ));
   }
 

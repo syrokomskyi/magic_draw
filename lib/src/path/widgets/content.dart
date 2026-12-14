@@ -30,11 +30,11 @@ class PathContent extends StatelessWidget {
               .move(
                 begin: begin,
                 end: end,
-                duration: 1200.ms,
+                duration: _pathMoveDuration,
                 curve: Curves.easeInSine,
               )
               .then()
-            ..fadeOut(duration: 600.ms, curve: Curves.easeInSine);
+            ..fadeOut(duration: _pathFadeDuration, curve: Curves.easeInSine);
         }).toList(),
       ),
     );

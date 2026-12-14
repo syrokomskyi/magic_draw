@@ -12,12 +12,16 @@ class InitializingAimEvent extends AimEvent {
 }
 
 class SetTapEffectAimEvent extends AimEvent {
-  const SetTapEffectAimEvent({required this.effectBuilder});
+  const SetTapEffectAimEvent({
+    required this.effectBuilder,
+    this.duration = defaultTapEffectDuration,
+  });
 
   final TapEffectBuilder effectBuilder;
+  final Duration duration;
 
   @override
-  List<Object?> get props => [...super.props, effectBuilder];
+  List<Object?> get props => [...super.props, effectBuilder, duration];
 }
 
 class TapEffectAimEvent extends AimEvent {
@@ -36,6 +40,10 @@ class BuildTapEffectAimEvent extends AimEvent {
 
   @override
   List<Object?> get props => [...super.props, widget];
+}
+
+class RemoveTapEffectAimEvent extends AimEvent {
+  const RemoveTapEffectAimEvent();
 }
 
 class WaitingAimEvent extends AimEvent {

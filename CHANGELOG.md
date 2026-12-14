@@ -3,6 +3,15 @@
 All notable changes to the project `MagicDraw` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Restored `ManaPool` value semantics for construction, resizing, copying, and equality.
+- Ignored aim tap effects until a tap-effect builder is installed.
+- Packaged the sphere image asset with the library instead of requiring every application to duplicate it.
+- Constrained the `material_ui` and `cupertino_ui` dependencies for publish validation.
+- Removed aim and path effects from bloc state after their visual lifetimes, preventing unbounded accumulation.
+- Fixed rapid aim taps so each pending position is materialized once.
+
 ## 0.1.6
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.

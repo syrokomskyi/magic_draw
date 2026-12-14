@@ -24,6 +24,15 @@ class ConstructPathEvent extends PathEvent {
   List<Object?> get props => [...super.props, fromPosition, toPosition];
 }
 
+class CompletePathEvent extends PathEvent {
+  const CompletePathEvent({required this.data});
+
+  final PathData data;
+
+  @override
+  List<Object?> get props => [...super.props, data];
+}
+
 class WaitingPathEvent extends PathEvent {
   const WaitingPathEvent();
 }

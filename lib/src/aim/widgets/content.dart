@@ -15,7 +15,7 @@ class AimContent extends StatelessWidget {
     final (width, height) = sphereSize(context);
 
     if (state.tapEffectPositions.length > state.tapEffectWidgets.length) {
-      final position = state.tapEffectPositions.last;
+      final position = state.tapEffectPositions[state.tapEffectWidgets.length];
       context.read<AimBloc>().add(
             BuildTapEffectAimEvent(
               widget: Positioned(
