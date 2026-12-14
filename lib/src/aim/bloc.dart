@@ -62,6 +62,10 @@ class AimBloc extends Bloc<AimEvent, AimState> {
     TapEffectAimEvent event,
     Emitter<AimState> emit,
   ) async {
+    if (state.tapEffectBuilder == null) {
+      return;
+    }
+
     emit(state.copyWith(
       tapEffectPositions: [...state.tapEffectPositions, event.position],
     ));
