@@ -16,6 +16,7 @@ class Sphere extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.asset(
       'assets/images/spheres/${data.color}.webp',
+      package: 'magic_draw',
       fit: BoxFit.cover,
       width: width,
       height: height,

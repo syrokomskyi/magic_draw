@@ -39,6 +39,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/spheres/
 
 screenshots:
   - description: "MagicDraw preview"
