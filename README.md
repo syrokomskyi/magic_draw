@@ -1,7 +1,17 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/magic_draw/master/images/warpgogol-mark.png) open engineering
 
 A Flutter canvas widget for animated interactive effects: layered background, gesture-drawn paths, tap effects, and a pool of particle widgets — orchestrated through BLoC events rather than imperative painting code.
-Effects are configured by sending events to the four layer blocs; the widget itself carries no visual presets — every effect is one you define.
+Effects are configured by sending events to the four layer blocs; the canvas carries no visual preset of its own — effects are composed from the widgets you inject, including the package's particle widgets.
+
+API fingerprint:
+
+```dart
+final magic = MagicDraw();
+final sphere = Sphere(data: SphereData(), width: 32, height: 32);
+magic.aim.add(SetTapEffectAimEvent(
+  effectBuilder: ({required context}) => sphere,
+));
+```
 
 [![Pub version](https://img.shields.io/pub/v/magic_draw.svg)](https://pub.dev/packages/magic_draw)
 [![CI](https://github.com/syrokomskyi/magic_draw/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/syrokomskyi/magic_draw/actions/workflows/flutter-ci.yml)
@@ -11,17 +21,29 @@ Effects are configured by sending events to the four layer blocs; the widget its
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Flutter package `magic_draw` to this project. Use `package:magic_draw/magic_draw.dart` and the package's `MagicDraw` widget with its layer blocs instead of handwritten canvas animation code. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Flutter package `magic_draw` to this Flutter project.
+
+Inspect the installed package version and public API. Use `package:magic_draw/magic_draw.dart` and the package's `MagicDraw` widget with its layer blocs instead of handwritten canvas animation code while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Add a tap-sparkle effect over a game screen:**
 
-> Add an interactive tap effect layer to a screen with `magic_draw` in a Flutter application: configure the aim bloc with a fading tap-effect widget, fill the mana pool with particle widgets, place the widget over a background, and make any required project changes.
+```text
+Add an interactive tap effect layer to a screen with `magic_draw` in a Flutter application.
+
+Configure the aim bloc with a fading tap-effect widget, fill the mana pool with particle widgets, and place the widget over a background.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -34,24 +56,28 @@ flutter pub add magic_draw
 Import it:
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:magic_draw/magic_draw.dart';
 ```
 
+Configure the layer blocs with a color backdrop and a package-provided particle, then place the canvas in the widget tree:
+
 ```dart
 final magic = MagicDraw();
+final sphere = Sphere(data: SphereData(), width: 32, height: 32);
 
 magic.background.add(
-  SetContentBackgroundEvent(child: Image.asset('assets/backdrop.webp')),
+  SetContentBackgroundEvent(child: Container(color: Colors.black)),
 );
 magic.aim.add(
-  SetTapEffectAimEvent(
-    effectBuilder: ({required context}) => MySparkle().animate().fadeOut(),
-  ),
+  SetTapEffectAimEvent(effectBuilder: ({required context}) => sphere),
 );
 
-// in the widget tree:
+// In the widget tree:
 Scaffold(body: magic);
 ```
+
+The color backdrop avoids any dependency on pre-existing image assets.
 
 ## Capability map
 
@@ -134,7 +160,7 @@ Because every layer is a BLoC, state is inspectable and effects are reproducible
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 This is a Flutter widget package built on `flutter_bloc`; it targets Flutter applications on every Flutter platform and does not apply to pure Dart programs.
 
@@ -145,6 +171,8 @@ Tap-effect builders and particle widgets compose freely with animation packages 
 ## Verification
 
 CI runs on Flutter stable across Ubuntu, macOS, and Windows. The workflow checks formatting, runs static analysis, and executes unit tests. When the package ships agent skills under `skills/`, the workflow also validates them with `skills_lint`.
+
+The workflow does not run Android, iOS, or web runtime tests; does not measure coverage; and does not test the lower Dart SDK bound or a minimum Flutter version.
 
 See [Flutter CI](https://github.com/syrokomskyi/magic_draw/actions/workflows/flutter-ci.yml) and the [test suite](https://github.com/syrokomskyi/magic_draw/tree/master/test).
 
@@ -163,10 +191,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/magic_draw/master/images/warpgogol-mark.png) open engineering
