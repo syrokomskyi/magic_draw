@@ -20,7 +20,7 @@ dependencies:
   magic_draw:
     path: ../../magic_draw
 
-  material_ui: any
+  material_ui: ^1.13.0
 dev_dependencies:
   flutter_lints: ^6.0.0
 
