@@ -42,5 +42,49 @@ void main() {
       expect(newPool.filledData(shuffle: false), [data[0], data[3]]);
       expect(newPool.freeCell(random: false), 1);
     });
+
+    test('Constructing from data infers its size', () {
+      final data = [SphereData(), null, SphereData()];
+      final pool = ManaPool(data: data);
+
+      expect(pool.size, data.length);
+      expect(pool.filledCells(shuffle: false), [0, 2]);
+    });
+
+    test('Resizing down drops only trailing cells', () {
+      final data = [SphereData(), null, null, null];
+      final pool = ManaPool(size: 4, data: data);
+
+      final resized = pool.resized(2);
+
+      expect(resized.size, 2);
+      expect(resized.filledCells(shuffle: false), [0]);
+      expect(resized.freeCells(shuffle: false), [1]);
+    });
+
+    test('Refilling with longer data grows the pool', () {
+      final pool = ManaPool(size: 1);
+      final data = [SphereData(), SphereData(), null];
+
+      final refilled = pool.refilled(data);
+
+      expect(refilled.size, 3);
+      expect(refilled.filledCells(shuffle: false), [0, 1]);
+    });
+
+    test('Equal pools compare by value semantics', () {
+      final sphere = SphereData();
+      final first = ManaPool(size: 2, data: [sphere, null]);
+      final second = ManaPool(size: 2, data: [sphere, null]);
+
+      expect(first, second);
+      expect(first.hashCode, second.hashCode);
+    });
+
+    test('Pool data cannot be mutated from outside', () {
+      final pool = ManaPool(size: 1);
+
+      expect(() => pool.data[0] = SphereData(), throwsUnsupportedError);
+    });
   });
 }

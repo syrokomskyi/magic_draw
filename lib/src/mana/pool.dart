@@ -6,21 +6,24 @@ class ManaPool extends Equatable {
     int? size,
     List<SphereData?>? data,
   })  : assert(size != null || data != null,
-            'Should be defiend `size` or `data`.'),
-        assert(size != null && size > 0),
-        assert(data == null || (size != null && size >= data.length)),
-        data = List.filled(size ?? data!.length, null) {
-    for (var i = 0; i < (data?.length ?? 0); ++i) {
-      this.data[i] = data![i];
-    }
-  }
+            'Should be defined `size` or `data`.'),
+        assert((size ?? data?.length ?? 0) > 0,
+            'Should be positive `size` or non-empty `data`.'),
+        assert(size == null || data == null || size >= data.length),
+        data = List<SphereData?>.unmodifiable(
+          List<SphereData?>.generate(
+            size ?? data!.length,
+            (index) => index < (data?.length ?? 0) ? data![index] : null,
+          ),
+        );
 
   /// Copy resized with [newSize].
-  ManaPool resized(int newSize) => ManaPool(size: newSize, data: data);
+  ManaPool resized(int newSize) =>
+      ManaPool(size: newSize, data: data.take(newSize).toList());
 
   /// Copy refilled with [newData].
   ManaPool refilled(List<SphereData?> newData) =>
-      ManaPool(size: max(data.length, size), data: newData);
+      ManaPool(size: max(newData.length, size), data: newData);
 
   final List<SphereData?> data;
 
@@ -103,5 +106,5 @@ class ManaPool extends Equatable {
   }
 
   @override
-  List<Object?> get props => [size, filledCells];
+  List<Object?> get props => [size, data];
 }

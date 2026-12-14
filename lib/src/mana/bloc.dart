@@ -97,8 +97,9 @@ class ManaBloc extends Bloc<ManaEvent, ManaState> {
 
     // fill a random cell
     final freeCells = state.pool.freeCells();
-    state.pool.data[freeCells.first] = SphereData();
-    emit(state.copyWith(pool: state.pool.refilled(state.pool.data)));
+    final nextData = List<SphereData?>.of(state.pool.data);
+    nextData[freeCells.first] = SphereData();
+    emit(state.copyWith(pool: state.pool.refilled(nextData)));
   }
 
   Future<void> _onDrain(
@@ -124,8 +125,9 @@ class ManaBloc extends Bloc<ManaEvent, ManaState> {
 
     // free a random cell
     final filledCells = state.pool.filledCells();
-    state.pool.data[filledCells.first] = null;
-    emit(state.copyWith(pool: state.pool.refilled(state.pool.data)));
+    final nextData = List<SphereData?>.of(state.pool.data);
+    nextData[filledCells.first] = null;
+    emit(state.copyWith(pool: state.pool.refilled(nextData)));
   }
 
   Future<void> _onWaiting(
