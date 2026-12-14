@@ -1,9 +1,7 @@
 part of 'bloc.dart';
 
 class MagicDraw extends StatelessWidget {
-  MagicDraw({super.key}) {
-    EquatableConfig.stringify = true;
-  }
+  MagicDraw({super.key});
 
   static const defaultPoolSize = 12;
 

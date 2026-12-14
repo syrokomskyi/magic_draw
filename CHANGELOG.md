@@ -11,6 +11,8 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - Constrained the `material_ui` and `cupertino_ui` dependencies for publish validation.
 - Removed aim and path effects from bloc state after their visual lifetimes, preventing unbounded accumulation.
 - Fixed rapid aim taps so each pending position is materialized once.
+- Stopped mutating process-global Equatable configuration when constructing `MagicDraw`.
+- Implemented the documented exclusive upper bound of `randomIntRange`.
 
 ## 0.1.6
 
