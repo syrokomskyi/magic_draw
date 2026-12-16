@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Entries are grouped by 
 - Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
 - Mechanically advanced the example artifact to 1.0.0 as part of the same fleet-wide reset.
 - Packaged the sphere image asset with the library instead of requiring every application to duplicate it.
+- Excluded the large GitHub README animation from the published archive; the smaller pub.dev preview remains packaged.
 - Constrained the `material_ui` and `cupertino_ui` dependencies for publish validation.
 
 ### Fixed
