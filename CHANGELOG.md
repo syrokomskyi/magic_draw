@@ -1,47 +1,73 @@
 # Changelog
 
-All notable changes to the project `MagicDraw` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
 
 ## Unreleased
 
-- Restored `ManaPool` value semantics for construction, resizing, copying, and equality.
-- Ignored aim tap effects until a tap-effect builder is installed.
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Mechanically advanced the example artifact to 1.0.0 as part of the same fleet-wide reset.
 - Packaged the sphere image asset with the library instead of requiring every application to duplicate it.
 - Constrained the `material_ui` and `cupertino_ui` dependencies for publish validation.
-- Removed aim and path effects from bloc state after their visual lifetimes, preventing unbounded accumulation.
-- Fixed rapid aim taps so each pending position is materialized once.
-- Stopped mutating process-global Equatable configuration when constructing `MagicDraw`.
+
+### Fixed
+
+- Restored `ManaPool` value semantics for construction, resizing, copying, and equality.
+- Aim tap effects are ignored until a tap-effect builder is installed.
+- Aim and path effects are removed from BLoC state after their visual lifetimes, preventing unbounded accumulation.
+- Rapid aim taps now materialize each pending position exactly once.
+- Constructing `MagicDraw` no longer mutates process-global Equatable configuration.
 - Implemented the documented exclusive upper bound of `randomIntRange`.
 
 ## 0.1.6
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.1.5
 
-- Improved CI.
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), added a quality code badge, replaced badges with supported platforms to <https://badgen.net/pub>, updated a curated list, provided emojis to some sections, etc.
-- Upgraded dependencies.
+### Docs
+
+- Iterated on README presentation, badges, curated links, and contribution guidance.
+
+### CI/Infra
+
+- Improved CI and upgraded dependencies.
 
 ## 0.1.4
 
-- Added badges and enhanced screenshot representation in `README`.
+### Docs
+
+- Added badges and improved screenshot presentation.
 
 ## 0.1.3
 
-- Provided CI.
+### CI/Infra
+
+- Added CI.
 
 ## 0.1.2
+
+### CI/Infra
 
 - Removed an unused dependency.
 
 ## 0.1.1
 
+### Docs
+
 - Added a screenshot for pub.dev.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
