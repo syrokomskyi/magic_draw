@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Entries are grouped by 
 
 ## Unreleased
 
+## 1.1.0
+
+### Changed
+
+- Raised the minimum Dart SDK constraint to `>=3.14.0 <4.0.0` for the current runtime dependency line.
+- Updated runtime dependency constraints to the maximum resolvable line: `flutter_animate` `^4.5.2`, `material_ui` `^1.14.0`.
+- Removed unused direct development dependencies: `test`.
+- Modernized non-null collection filtering with Dart null-aware elements.
+
 ## 1.0.0
 
 ### Changed

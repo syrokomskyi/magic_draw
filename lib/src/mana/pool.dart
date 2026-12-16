@@ -2,20 +2,22 @@ part of 'bloc.dart';
 
 /// The pool with predefined cells with widgets.
 class ManaPool extends Equatable {
-  ManaPool({
-    int? size,
-    List<SphereData?>? data,
-  })  : assert(size != null || data != null,
-            'Should be defined `size` or `data`.'),
-        assert((size ?? data?.length ?? 0) > 0,
-            'Should be positive `size` or non-empty `data`.'),
-        assert(size == null || data == null || size >= data.length),
-        data = List<SphereData?>.unmodifiable(
-          List<SphereData?>.generate(
-            size ?? data!.length,
-            (index) => index < (data?.length ?? 0) ? data![index] : null,
-          ),
-        );
+  ManaPool({int? size, List<SphereData?>? data})
+    : assert(
+        size != null || data != null,
+        'Should be defined `size` or `data`.',
+      ),
+      assert(
+        (size ?? data?.length ?? 0) > 0,
+        'Should be positive `size` or non-empty `data`.',
+      ),
+      assert(size == null || data == null || size >= data.length),
+      data = List<SphereData?>.unmodifiable(
+        List<SphereData?>.generate(
+          size ?? data!.length,
+          (index) => index < (data?.length ?? 0) ? data![index] : null,
+        ),
+      );
 
   /// Copy resized with [newSize].
   ManaPool resized(int newSize) =>
@@ -30,10 +32,7 @@ class ManaPool extends Equatable {
   int get size => data.length;
 
   List<SphereData> filledData({bool shuffle = true}) {
-    final r = [
-      for (final d in data)
-        if (d != null) d
-    ];
+    final r = [for (final d in data) ?d];
     if (shuffle) {
       r.shuffle();
     }
