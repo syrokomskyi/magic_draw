@@ -1,7 +1,3 @@
 part of 'bloc.dart';
 
-enum MDStateEnum {
-  unspecified,
-
-  waiting,
-}
+enum MDStateEnum { unspecified, waiting }

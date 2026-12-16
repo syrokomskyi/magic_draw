@@ -9,9 +9,7 @@ class MagicDraw extends StatelessWidget {
     state: const BackgroundState(state: BackgroundStateEnum.unspecified),
   );
 
-  final aim = AimBloc(
-    state: const AimState(state: AimStateEnum.unspecified),
-  );
+  final aim = AimBloc(state: const AimState(state: AimStateEnum.unspecified));
 
   final path = PathBloc(
     state: const PathState(state: PathStateEnum.unspecified),
@@ -26,18 +24,18 @@ class MagicDraw extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (context) => MDBloc(
-          state: const MDState(state: MDStateEnum.unspecified),
-          background: background,
-          aim: aim,
-          path: path,
-          mana: mana,
-        )..add(const InitializingMDEvent()),
-        child: MDContent(
-          backgroundBloc: background,
-          aimBloc: aim,
-          pathBloc: path,
-          manaBloc: mana,
-        ),
-      );
+    create: (context) => MDBloc(
+      state: const MDState(state: MDStateEnum.unspecified),
+      background: background,
+      aim: aim,
+      path: path,
+      mana: mana,
+    )..add(const InitializingMDEvent()),
+    child: MDContent(
+      backgroundBloc: background,
+      aimBloc: aim,
+      pathBloc: path,
+      manaBloc: mana,
+    ),
+  );
 }

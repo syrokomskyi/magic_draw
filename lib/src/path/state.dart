@@ -9,10 +9,7 @@ class PathState extends Equatable {
   final PathStateEnum state;
   final List<PathData> pathData;
 
-  PathState copyWith({
-    PathStateEnum? state,
-    List<PathData>? pathData,
-  }) =>
+  PathState copyWith({PathStateEnum? state, List<PathData>? pathData}) =>
       PathState(
         state: state ?? this.state,
         pathData: pathData ?? this.pathData,
@@ -23,11 +20,7 @@ class PathState extends Equatable {
 }
 
 class PathData extends Equatable {
-  const PathData({
-    required this.from,
-    required this.to,
-    required this.path,
-  });
+  const PathData({required this.from, required this.to, required this.path});
 
   final Offset from;
   final Offset to;

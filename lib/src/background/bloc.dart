@@ -13,13 +13,8 @@ part 'state_enum.dart';
 part 'state.dart';
 
 class BackgroundBloc extends Bloc<BackgroundEvent, BackgroundState> {
-  BackgroundBloc({
-    required BackgroundState state,
-  }) : super(state) {
-    on<BackgroundEvent>(
-      _onEvent,
-      transformer: sequential(),
-    );
+  BackgroundBloc({required BackgroundState state}) : super(state) {
+    on<BackgroundEvent>(_onEvent, transformer: sequential());
   }
 
   Future<void> _onEvent(

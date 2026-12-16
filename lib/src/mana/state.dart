@@ -16,12 +16,11 @@ class ManaState extends Equatable {
     ManaStateEnum? state,
     ManaPool? pool,
     ManaLayout? layout,
-  }) =>
-      ManaState(
-        state: state ?? this.state,
-        pool: pool ?? this.pool,
-        layout: layout ?? this.layout,
-      );
+  }) => ManaState(
+    state: state ?? this.state,
+    pool: pool ?? this.pool,
+    layout: layout ?? this.layout,
+  );
 
   @override
   List<Object?> get props => [state, pool, layout];

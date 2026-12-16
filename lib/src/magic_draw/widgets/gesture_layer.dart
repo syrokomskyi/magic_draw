@@ -14,9 +14,9 @@ class GestureLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTapDown: (TapDownDetails details) => onTapDown(context, details),
-        child: Container(color: Colors.white.withValues(alpha: 0.0)),
-      );
+    onTapDown: (TapDownDetails details) => onTapDown(context, details),
+    child: Container(color: Colors.white.withValues(alpha: 0.0)),
+  );
 
   void onTapDown(BuildContext context, TapDownDetails details) {
     final pool = manaBloc.state.pool;
@@ -33,10 +33,9 @@ class GestureLayer extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     // TODO(sign): Detect a real mana position.
     final manaPosition = Offset(size.width / 2, size.height);
-    pathBloc.add(ConstructPathEvent(
-      fromPosition: manaPosition,
-      toPosition: tapPosition,
-    ));
+    pathBloc.add(
+      ConstructPathEvent(fromPosition: manaPosition, toPosition: tapPosition),
+    );
 
     manaBloc.add(const DrainManaEvent());
   }

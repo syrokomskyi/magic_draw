@@ -12,10 +12,7 @@ class InitializingManaEvent extends ManaEvent {
 }
 
 class AddWidgetManaEvent extends ManaEvent {
-  const AddWidgetManaEvent({
-    required this.key,
-    required this.widget,
-  });
+  const AddWidgetManaEvent({required this.key, required this.widget});
 
   final GlobalKey key;
   final Widget widget;

@@ -25,10 +25,7 @@ class MDBloc extends Bloc<MDEvent, MDState> {
     required this.path,
     required this.mana,
   }) : super(state) {
-    on<MDEvent>(
-      _onEvent,
-      transformer: sequential(),
-    );
+    on<MDEvent>(_onEvent, transformer: sequential());
   }
 
   final BackgroundBloc background;
@@ -36,10 +33,7 @@ class MDBloc extends Bloc<MDEvent, MDState> {
   final PathBloc path;
   final ManaBloc mana;
 
-  Future<void> _onEvent(
-    MDEvent event,
-    Emitter<MDState> emit,
-  ) async {
+  Future<void> _onEvent(MDEvent event, Emitter<MDState> emit) async {
     try {
       return await switch (event) {
         InitializingMDEvent e => _onInitializing(e, emit),
@@ -61,10 +55,7 @@ class MDBloc extends Bloc<MDEvent, MDState> {
     add(const WaitingMDEvent());
   }
 
-  Future<void> _onWaiting(
-    WaitingMDEvent event,
-    Emitter<MDState> emit,
-  ) async {
+  Future<void> _onWaiting(WaitingMDEvent event, Emitter<MDState> emit) async {
     emit(state.copyWith(state: MDStateEnum.waiting));
   }
 }

@@ -9,14 +9,8 @@ class BackgroundState extends Equatable {
   final BackgroundStateEnum state;
   final Widget? child;
 
-  BackgroundState copyWith({
-    BackgroundStateEnum? state,
-    Widget? child,
-  }) =>
-      BackgroundState(
-        state: state ?? this.state,
-        child: child ?? this.child,
-      );
+  BackgroundState copyWith({BackgroundStateEnum? state, Widget? child}) =>
+      BackgroundState(state: state ?? this.state, child: child ?? this.child);
 
   @override
   List<Object?> get props => [state, child];

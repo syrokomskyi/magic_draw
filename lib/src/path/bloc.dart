@@ -20,19 +20,11 @@ const _pathFadeDuration = Duration(milliseconds: 600);
 const _pathEffectLifetime = Duration(milliseconds: 1800);
 
 class PathBloc extends Bloc<PathEvent, PathState> {
-  PathBloc({
-    required PathState state,
-  }) : super(state) {
-    on<PathEvent>(
-      _onEvent,
-      transformer: sequential(),
-    );
+  PathBloc({required PathState state}) : super(state) {
+    on<PathEvent>(_onEvent, transformer: sequential());
   }
 
-  Future<void> _onEvent(
-    PathEvent event,
-    Emitter<PathState> emit,
-  ) async {
+  Future<void> _onEvent(PathEvent event, Emitter<PathState> emit) async {
     try {
       return await switch (event) {
         InitializingPathEvent e => _onInitializing(e, emit),
@@ -67,14 +59,14 @@ class PathBloc extends Bloc<PathEvent, PathState> {
     //   ..moveTo(from.dx, from.dy)
     //   ..quadraticBezierTo(middle.dx, middle.dy, to.dx, to.dy);
     final data = PathData(from: from, to: to, path: null);
-    emit(state.copyWith(
-      pathData: [...state.pathData, data],
-    ));
-    unawaited(Future.delayed(_pathEffectLifetime, () {
-      if (!isClosed) {
-        add(CompletePathEvent(data: data));
-      }
-    }));
+    emit(state.copyWith(pathData: [...state.pathData, data]));
+    unawaited(
+      Future.delayed(_pathEffectLifetime, () {
+        if (!isClosed) {
+          add(CompletePathEvent(data: data));
+        }
+      }),
+    );
   }
 
   Future<void> _onComplete(

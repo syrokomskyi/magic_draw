@@ -35,26 +35,23 @@ class _AppState extends State<App> {
       ..add(const SetLayoutManaEvent(layout: WrapManaLayout()))
       ..add(const SetPoolSizeManaEvent(size: n))
       ..add(const FillManaEvent(count: n));
-    timer = Timer.periodic(
-      2100.ms,
-      (timer) {
-        if (!magic.mana.state.pool.isFilled) {
-          magic.mana.add(const FillManaEvent());
-        }
-      },
-    );
+    timer = Timer.periodic(2100.ms, (timer) {
+      if (!magic.mana.state.pool.isFilled) {
+        magic.mana.add(const FillManaEvent());
+      }
+    });
 
     magic.aim.add(
-      SetTapEffectAimEvent(effectBuilder: ({
-        required BuildContext context,
-      }) {
-        final (width, height) = sphereSize(context);
-        return Sphere(
-          data: SphereData(),
-          width: width,
-          height: height,
-        ).animate().fadeOut(duration: 1200.ms, curve: Curves.easeInSine);
-      }),
+      SetTapEffectAimEvent(
+        effectBuilder: ({required BuildContext context}) {
+          final (width, height) = sphereSize(context);
+          return Sphere(
+            data: SphereData(),
+            width: width,
+            height: height,
+          ).animate().fadeOut(duration: 1200.ms, curve: Curves.easeInSine);
+        },
+      ),
     );
   }
 
@@ -63,16 +60,13 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        home: Scaffold(
-          resizeToAvoidBottomInset: true,
-          backgroundColor: Colors.black,
-          body: SafeArea(
-            maintainBottomViewPadding: true,
-            child: magic,
-          ),
-        ),
-        debugShowCheckedModeBanner: false,
-      );
+    home: Scaffold(
+      resizeToAvoidBottomInset: true,
+      backgroundColor: Colors.black,
+      body: SafeArea(maintainBottomViewPadding: true, child: magic),
+    ),
+    debugShowCheckedModeBanner: false,
+  );
 
   @override
   void dispose() {

@@ -16,31 +16,27 @@ class MDContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Stack(
-        alignment: Alignment.bottomCenter,
+    alignment: Alignment.bottomCenter,
+    children: [
+      Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(flex: 1),
-              BackgroundPage(backgroundBloc: backgroundBloc),
-              const Spacer(flex: 1),
-            ],
-          ),
-          AimPage(aimBloc: aimBloc),
-          PathPage(pathBloc: pathBloc),
-          GestureLayer(
-            aimBloc: aimBloc,
-            manaBloc: manaBloc,
-            pathBloc: pathBloc,
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(flex: 999),
-              ManaPage(manaBloc: manaBloc),
-              const Spacer(flex: 1),
-            ],
-          ),
+          const Spacer(flex: 1),
+          BackgroundPage(backgroundBloc: backgroundBloc),
+          const Spacer(flex: 1),
         ],
-      );
+      ),
+      AimPage(aimBloc: aimBloc),
+      PathPage(pathBloc: pathBloc),
+      GestureLayer(aimBloc: aimBloc, manaBloc: manaBloc, pathBloc: pathBloc),
+      Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Spacer(flex: 999),
+          ManaPage(manaBloc: manaBloc),
+          const Spacer(flex: 1),
+        ],
+      ),
+    ],
+  );
 }

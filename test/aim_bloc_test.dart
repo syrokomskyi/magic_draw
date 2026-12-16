@@ -20,9 +20,11 @@ void main() {
   ) async {
     final bloc = AimBloc(state: const AimState());
     addTearDown(bloc.close);
-    bloc.add(SetTapEffectAimEvent(
-      effectBuilder: ({required context}) => const SizedBox(),
-    ));
+    bloc.add(
+      SetTapEffectAimEvent(
+        effectBuilder: ({required context}) => const SizedBox(),
+      ),
+    );
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(),
@@ -47,9 +49,11 @@ void main() {
   testWidgets('Rapid aim taps build once each and expire', (tester) async {
     final bloc = AimBloc(state: const AimState());
     addTearDown(bloc.close);
-    bloc.add(SetTapEffectAimEvent(
-      effectBuilder: ({required context}) => const SizedBox(),
-    ));
+    bloc.add(
+      SetTapEffectAimEvent(
+        effectBuilder: ({required context}) => const SizedBox(),
+      ),
+    );
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(),

@@ -16,19 +16,11 @@ part 'state_enum.dart';
 part 'state.dart';
 
 class AimBloc extends Bloc<AimEvent, AimState> {
-  AimBloc({
-    required AimState state,
-  }) : super(state) {
-    on<AimEvent>(
-      _onEvent,
-      transformer: sequential(),
-    );
+  AimBloc({required AimState state}) : super(state) {
+    on<AimEvent>(_onEvent, transformer: sequential());
   }
 
-  Future<void> _onEvent(
-    AimEvent event,
-    Emitter<AimState> emit,
-  ) async {
+  Future<void> _onEvent(AimEvent event, Emitter<AimState> emit) async {
     try {
       return await switch (event) {
         InitializingAimEvent e => _onInitializing(e, emit),
@@ -58,10 +50,12 @@ class AimBloc extends Bloc<AimEvent, AimState> {
     SetTapEffectAimEvent event,
     Emitter<AimState> emit,
   ) async {
-    emit(state.copyWith(
-      tapEffectBuilder: event.effectBuilder,
-      tapEffectDuration: event.duration,
-    ));
+    emit(
+      state.copyWith(
+        tapEffectBuilder: event.effectBuilder,
+        tapEffectDuration: event.duration,
+      ),
+    );
   }
 
   Future<void> _onTapEffectAimEvent(
@@ -72,23 +66,29 @@ class AimBloc extends Bloc<AimEvent, AimState> {
       return;
     }
 
-    emit(state.copyWith(
-      tapEffectPositions: [...state.tapEffectPositions, event.position],
-    ));
-    unawaited(Future.delayed(state.tapEffectDuration, () {
-      if (!isClosed) {
-        add(const RemoveTapEffectAimEvent());
-      }
-    }));
+    emit(
+      state.copyWith(
+        tapEffectPositions: [...state.tapEffectPositions, event.position],
+      ),
+    );
+    unawaited(
+      Future.delayed(state.tapEffectDuration, () {
+        if (!isClosed) {
+          add(const RemoveTapEffectAimEvent());
+        }
+      }),
+    );
   }
 
   Future<void> _onBuildTapEffect(
     BuildTapEffectAimEvent event,
     Emitter<AimState> emit,
   ) async {
-    emit(state.copyWith(
-      tapEffectWidgets: [...state.tapEffectWidgets, event.widget],
-    ));
+    emit(
+      state.copyWith(
+        tapEffectWidgets: [...state.tapEffectWidgets, event.widget],
+      ),
+    );
   }
 
   Future<void> _onRemoveTapEffect(
@@ -108,16 +108,12 @@ class AimBloc extends Bloc<AimEvent, AimState> {
       return;
     }
 
-    emit(state.copyWith(
-      tapEffectPositions: positions,
-      tapEffectWidgets: widgets,
-    ));
+    emit(
+      state.copyWith(tapEffectPositions: positions, tapEffectWidgets: widgets),
+    );
   }
 
-  Future<void> _onWaiting(
-    WaitingAimEvent event,
-    Emitter<AimState> emit,
-  ) async {
+  Future<void> _onWaiting(WaitingAimEvent event, Emitter<AimState> emit) async {
     emit(state.copyWith(state: AimStateEnum.waiting));
   }
 }

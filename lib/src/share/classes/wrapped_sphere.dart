@@ -36,13 +36,11 @@ class _WrappedSphereState extends State<WrappedSphere> {
 
     timer = Timer.periodic(
       widget.data.period.ms,
-      (timer) => setState(
-        () {
-          const k = 1.0;
-          dx = randomIntRange(0, maxDelta) * k;
-          dy = randomIntRange(0, maxDelta) * k;
-        },
-      ),
+      (timer) => setState(() {
+        const k = 1.0;
+        dx = randomIntRange(0, maxDelta) * k;
+        dy = randomIntRange(0, maxDelta) * k;
+      }),
     );
   }
 
@@ -50,26 +48,26 @@ class _WrappedSphereState extends State<WrappedSphere> {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: widget.width,
-        height: widget.height,
-        child: Stack(
-          children: [
-            AnimatedPositioned(
-              width: sphereWidth,
-              height: sphereHeight,
-              left: dx,
-              top: dy,
-              duration: widget.data.duration.ms,
-              curve: curve,
-              child: Sphere(
-                data: widget.data,
-                width: sphereWidth,
-                height: sphereHeight,
-              ),
-            ),
-          ],
+    width: widget.width,
+    height: widget.height,
+    child: Stack(
+      children: [
+        AnimatedPositioned(
+          width: sphereWidth,
+          height: sphereHeight,
+          left: dx,
+          top: dy,
+          duration: widget.data.duration.ms,
+          curve: curve,
+          child: Sphere(
+            data: widget.data,
+            width: sphereWidth,
+            height: sphereHeight,
+          ),
         ),
-      );
+      ],
+    ),
+  );
 
   @override
   void dispose() {

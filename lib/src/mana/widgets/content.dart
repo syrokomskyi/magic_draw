@@ -7,11 +7,9 @@ class ManaContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocBuilder<ManaBloc, ManaState>(
-        builder: (context, state) => content(context, state),
-      );
+    builder: (context, state) => content(context, state),
+  );
 
-  Widget content(BuildContext context, ManaState state) => Padding(
-        padding: padding,
-        child: state.layout.build(context, state.pool),
-      );
+  Widget content(BuildContext context, ManaState state) =>
+      Padding(padding: padding, child: state.layout.build(context, state.pool));
 }

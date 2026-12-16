@@ -5,8 +5,8 @@ class PathContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocBuilder<PathBloc, PathState>(
-        builder: (context, state) => content(context, state),
-      );
+    builder: (context, state) => content(context, state),
+  );
 
   Widget content(BuildContext context, PathState state) {
     final (width, height) = sphereSize(context);
@@ -21,11 +21,7 @@ class PathContent extends StatelessWidget {
           final begin = Offset(p.to.dx - width / 2, p.from.dy - height / 2);
           final end = Offset(p.to.dx - width / 2, p.to.dy - height / 2);
 
-          return Sphere(
-            data: SphereData(),
-            width: width,
-            height: height,
-          )
+          return Sphere(data: SphereData(), width: width, height: height)
               .animate()
               .move(
                 begin: begin,

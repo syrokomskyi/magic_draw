@@ -22,19 +22,11 @@ part 'state_enum.dart';
 part 'state.dart';
 
 class ManaBloc extends Bloc<ManaEvent, ManaState> {
-  ManaBloc({
-    required ManaState state,
-  }) : super(state) {
-    on<ManaEvent>(
-      _onEvent,
-      transformer: sequential(),
-    );
+  ManaBloc({required ManaState state}) : super(state) {
+    on<ManaEvent>(_onEvent, transformer: sequential());
   }
 
-  Future<void> _onEvent(
-    ManaEvent event,
-    Emitter<ManaState> emit,
-  ) async {
+  Future<void> _onEvent(ManaEvent event, Emitter<ManaState> emit) async {
     try {
       return await switch (event) {
         InitializingManaEvent e => _onInitializing(e, emit),
@@ -74,10 +66,7 @@ class ManaBloc extends Bloc<ManaEvent, ManaState> {
     emit(state.copyWith(layout: event.layout));
   }
 
-  Future<void> _onFill(
-    FillManaEvent event,
-    Emitter<ManaState> emit,
-  ) async {
+  Future<void> _onFill(FillManaEvent event, Emitter<ManaState> emit) async {
     if (state.pool.isFilled) {
       // all cells filled, just skip this event
       return;
@@ -102,10 +91,7 @@ class ManaBloc extends Bloc<ManaEvent, ManaState> {
     emit(state.copyWith(pool: state.pool.refilled(nextData)));
   }
 
-  Future<void> _onDrain(
-    DrainManaEvent event,
-    Emitter<ManaState> emit,
-  ) async {
+  Future<void> _onDrain(DrainManaEvent event, Emitter<ManaState> emit) async {
     if (state.pool.isEmpty) {
       // all cells empty, just skip this event
       return;
